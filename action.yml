@@ -103,7 +103,7 @@ runs:
     
     # PUSH BRANCH
     - name: Push the release branch
-      uses: ad-m/github-push-action@master
+      uses: ad-m/github-push-action@881a6320fdb16eb5318c5054f31c218aec2b324c # v1.3.0
       with:
         github_token: "${{ inputs.github_token }}"
         branch: "${{ inputs.is_hotfix == 'true' && steps.validate.outputs.hotfix_branch || steps.validate.outputs.release_branch }}"
@@ -111,7 +111,7 @@ runs:
     # CREATE A PR
     - id: create-pr
       if: "${{ inputs.create_pr }}"
-      uses: vsoch/pull-request-action@1.1.0
+      uses: vsoch/pull-request-action@882391869b75196e039a732df05085312c456995 # 1.1.1
       env:
         GITHUB_TOKEN: "${{ inputs.github_token }}"
         BRANCH_PREFIX: "${{ inputs.is_hotfix == 'true' && 'hotfix/' || 'release/' }}"
